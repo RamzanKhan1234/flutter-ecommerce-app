@@ -1,0 +1,324 @@
+📱 Shopora – Flutter Mobile App
+
+Complete E-Commerce Mobile Application
+
+🛍 Overview
+
+Shopora is a fully functional Flutter E-Commerce mobile application connected with a Laravel backend API.
+
+This Flutter app includes:
+
+User Authentication
+
+Product Listing
+
+Categories
+
+Search
+
+Cart System
+
+Cash on Delivery
+
+Stripe Payment Integration
+
+Order History
+
+Profile Management
+
+This mobile app is cleanly structured and easy to customize.
+
+
+
+🚀 Features
+👤 Authentication
+
+Register
+
+Login
+
+Logout
+
+Forgot Password
+
+Change Password
+
+Token Based Login System
+
+🛒 Shopping Features
+
+Product Listing
+
+Category Filtering
+
+Product Search
+
+Product Detail Page
+
+Image Slider
+
+Add to Cart
+
+Update Quantity
+
+Remove Cart Item
+
+💳 Payment
+
+Cash on Delivery (COD)
+
+Stripe Payment Sheet Integration
+
+📦 Orders
+
+Order History
+
+Order Details
+
+Payment Status
+
+Order Status Tracking
+
+
+📁 Flutter Project Structure
+
+
+lib/
+│
+├── main.dart
+│
+├── core/
+│   ├── config/
+│   │   └── app_config.dart
+│   │
+│   ├── services/
+│   │   ├── api_service.dart
+│   │   ├── auth_service.dart
+│   │
+│   ├── utils/
+│   │   ├── token_manager.dart
+│   │   └── full_screen_image_viewer.dart
+│
+├── screens/
+│   ├── auth/
+│   │   ├── login_screen.dart
+│   │   ├── register_screen.dart
+│   │   ├── forgot_password_screen.dart
+│   │   └── change_password_screen.dart
+│   │
+│   ├── home/
+│   │   ├── home_screen.dart
+│   │   ├── category_screen.dart
+│   │   ├── category_products_screen.dart
+│   │   └── product_detail_screen.dart
+│   │
+│   ├── cart/
+│   │   └── cart_screen.dart
+│   │
+│   ├── orders/
+│   │   ├── orders_screen.dart
+│   │   └── order_detail_screen.dart
+│   │
+│   └── profile/
+│       └── profile_screen.dart
+
+
+
+🛠 Requirements
+
+Flutter 3.0+
+
+Dart 3+
+
+Android Studio or VS Code
+
+Stripe Account
+
+Laravel Backend API
+
+⚙ Installation Guide
+Step 1 – Extract Project
+
+Extract the project ZIP file.
+
+Step 2 – Open in IDE
+
+Open project folder in VS Code or Android Studio.
+
+Step 3 – Install Dependencies
+
+Run:
+
+flutter pub get
+
+🔗 Connect Backend API
+
+Open:
+
+lib/core/config/app_config.dart
+
+
+Change:
+
+static const String baseUrl = "http://your-api-domain.com/api";
+
+
+For emulator use:
+
+http://10.0.2.2:8000/api
+
+
+For real device use:
+
+http://your-local-ip:8000/api
+
+🔐 Authentication System
+
+This app uses token-based authentication.
+
+After login:
+
+API returns token
+
+Token saved in SharedPreferences
+
+Token attached automatically in secure requests
+
+Token file:
+
+core/utils/token_manager.dart
+
+💳 Stripe Integration Guide (Flutter)
+1️⃣ Install Stripe Package
+
+Already included in pubspec.yaml:
+
+flutter_stripe
+
+
+If not, run:
+
+flutter pub add flutter_stripe
+
+2️⃣ Add Stripe Publishable Key
+
+Open:
+
+lib/core/config/app_config.dart
+
+
+Add:
+
+static const String stripePublishableKey = "pk_test_xxxxxxxxx";
+
+3️⃣ Initialize Stripe in main.dart
+void main() {
+  WidgetsFlutterBinding.ensureInitialized();
+  Stripe.publishableKey = AppConfig.stripePublishableKey;
+  runApp(const MyApp());
+}
+
+4️⃣ Stripe Payment Flow
+
+App requests payment intent from backend
+
+Backend creates Stripe Payment Intent
+
+Stripe Payment Sheet opens
+
+User enters card details
+
+Payment successful
+
+Order confirmed in backend
+
+🧪 Stripe Test Card
+
+Use this test card:
+
+4242 4242 4242 4242
+Expiry: Any future date
+CVC: Any 3 digits
+
+📦 Build APK
+Debug APK
+flutter build apk
+
+Release APK
+flutter build apk --release
+
+
+Output:
+
+build/app/outputs/flutter-apk/app-release.apk
+
+🎨 Customize App
+
+You can modify:
+
+Colors → main.dart ThemeData
+
+API URLs → app_config.dart
+
+UI Design → screens folder
+
+App Name → android/app/src/main/AndroidManifest.xml
+
+App Icon → Replace in android/app/src/main/res
+
+🔄 Change App Icon
+
+Use:
+
+flutter_launcher_icons
+
+
+Or manually replace icons in:
+
+android/app/src/main/res/
+
+📱 Supported Platforms
+
+Android 5.0+
+
+Tested on Android 8 – 14
+
+🧩 Add New Features (Optional)
+
+You can extend:
+
+Wishlist
+
+Push Notifications
+
+Firebase
+
+Dark Mode
+
+Multi-language
+
+Coupon System
+
+Razorpay / PayPal Integration
+
+🔓 License
+
+This Flutter mobile app has no usage restrictions.
+You may modify, customize, and use it for personal or commercial purposes.
+
+📌 Version
+
+Version: 1.0
+Framework: Flutter
+Payment: Stripe
+Architecture: API Based
+
+❤️ Thank You
+
+Thank you for using Shopora Flutter App.
+If you like this project, please consider leaving a positive review.
+
+
+
+
+
